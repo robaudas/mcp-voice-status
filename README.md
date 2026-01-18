@@ -101,6 +101,30 @@ After configuring VS Code:
 4. Ask: *"Register call sign 'Copilot' and say hello"*
 5. You should hear: **"Copilot: confirm. Hello."**
 
+## Automatic Voice Status (Optional)
+
+By default, you need to explicitly ask the agent to use voice status. To make it automatic, add a **Copilot Instructions file** to your project:
+
+```markdown
+<!-- filepath: .github/copilot-instructions.md -->
+# Agent Instructions
+
+## Voice Status
+
+You have access to voice status tools. Use them to keep the user informed:
+
+1. At the start of any task, call `register_callsign` with "Copilot"
+2. Use `speak_status` to announce:
+   - `confirm` — when you start a task
+   - `waiting` — when you need user input
+   - `done` — when you complete a task
+   - `error` — if something fails
+
+Keep spoken messages brief (under 200 characters).
+```
+
+This file is automatically loaded by Copilot in that workspace, so the agent will use voice status without being asked.
+
 ## Tools
 
 ### `register_callsign`
